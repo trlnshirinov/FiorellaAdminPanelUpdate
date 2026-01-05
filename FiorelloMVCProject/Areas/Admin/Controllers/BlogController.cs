@@ -1,0 +1,22 @@
+﻿using FiorelloMVCProject.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+
+namespace FiorelloMVCProject.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class BlogController : Controller
+    {
+        private readonly IBlogService _blogService;
+        public BlogController(IBlogService blogService)
+        {
+            _blogService = blogService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            var blogs = await _blogService.GetAllAdminAsync();
+            return View(blogs);
+        }
+    }
+}
